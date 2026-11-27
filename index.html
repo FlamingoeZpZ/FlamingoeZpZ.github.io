@@ -255,7 +255,6 @@
 
     <!-- GALLERY -->
     <div class="gallery" id="mainGallery"></div>
-    <p class="gallery-trimmed" id="galleryTrimmed"></p>
 </div>
 
 <!-- MODAL -->
@@ -519,11 +518,9 @@
     // ── STATE ─────────────────────────────────────────────────────
     let activeEngine = 'all';
     let activePlatform = null;
-    // Newest first: it leads on the most recent work and, because the grid is
-    // trimmed to whole rows below, the project that falls off the end is always
-    // the oldest one rather than an arbitrary pick.
-    const DEFAULT_SORT = 'date-new';
-    let activeSort = DEFAULT_SORT;
+    // Newest first: leads on the most recent work, and new projects surface
+    // without anyone reordering the array by hand.
+    let activeSort = 'date-new';
 
     // ── RENDER ────────────────────────────────────────────────────
     function buildCard(p) {
@@ -588,67 +585,18 @@
         return list;
     }
 
-    // The grid is repeat(auto-fill, minmax(320px, 1fr)), so the column count is
-    // whatever the viewport allows — read it back rather than assuming four.
-    function columnCount(gallery) {
-        const cs = getComputedStyle(gallery);
-        const tracks = cs.gridTemplateColumns.split(' ').filter(Boolean);
-        // resolved values are plain lengths; anything with a bracket is the
-        // unresolved repeat() and cannot be counted
-        if (tracks.length && !tracks.some(t => t.indexOf('(') !== -1)) return tracks.length;
-        const gap = parseFloat(cs.columnGap) || 0;
-        return Math.max(1, Math.floor((gallery.clientWidth + gap) / (320 + gap)));
-    }
-
-    let lastCols = 0;
-
     function renderGallery() {
         const gallery = document.getElementById('mainGallery');
-        const note = document.getElementById('galleryTrimmed');
         gallery.innerHTML = '';
         const list = getFiltered();
 
         if (list.length === 0) {
             gallery.innerHTML = '<div class="gallery-empty">No projects match the current filters.</div>';
-            if (note) note.textContent = '';
             return;
         }
 
-        const cols = columnCount(gallery);
-        lastCols = cols;
-
-        // Trim to complete rows so the grid reads as a solid block. Only the
-        // untouched default view is trimmed — sorting or filtering is how you
-        // reach the ones that fall off the end.
-        const pristine = activeSort === DEFAULT_SORT && activeEngine === 'all' && !activePlatform;
-        let shown = list;
-        if (pristine) {
-            const fit = Math.floor(list.length / cols) * cols;
-            if (fit > 0) shown = list.slice(0, fit);   // fit === 0 => fewer items than one row
-        }
-
-        shown.forEach(p => gallery.appendChild(buildCard(p)));
-
-        if (note) {
-            const n = list.length - shown.length;
-            note.textContent = n
-                ? (n === 1 ? '1 older project is' : n + ' older projects are')
-                  + ' hidden to keep the grid even — sort or filter to see everything.'
-                : '';
-        }
+        list.forEach(p => gallery.appendChild(buildCard(p)));
     }
-
-    // A resize can change the column count, which changes what fits. Only
-    // re-render when it actually changed: rebuilding cards restarts any hover
-    // video that happens to be playing.
-    let galleryResizeTimer = null;
-    window.addEventListener('resize', () => {
-        clearTimeout(galleryResizeTimer);
-        galleryResizeTimer = setTimeout(() => {
-            const gallery = document.getElementById('mainGallery');
-            if (gallery && columnCount(gallery) !== lastCols) renderGallery();
-        }, 150);
-    });
 
     // ── MODAL ─────────────────────────────────────────────────────
     const modal = document.getElementById('gallery-modal');

@@ -387,18 +387,6 @@
     transform: translateY(-2px);
 }
 
-/* note under the grid when whole-row trimming hides the tail of the list */
-.gallery-trimmed {
-    margin: 0.9rem 0 0;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    opacity: 0.75;
-    min-height: 1em;
-}
-
 .gallery-empty {
     grid-column: 1 / -1;
     text-align: center;
