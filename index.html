@@ -216,6 +216,9 @@
         <div class="filter-section">
             <div class="filter-section-label">Platform</div>
             <div class="filter-group" id="platformFilters">
+                <button class="filter-chip active" data-platform="all">
+                    <span class="chip-text">All</span>
+                </button>
                 <button class="filter-chip" data-platform="web">
                     <img src="Assets/Images/Project/Platform/Desktop.webp" alt="">
                     <span class="chip-text">Web</span>
@@ -506,7 +509,7 @@
 
     // ── STATE ─────────────────────────────────────────────────────
     let activeEngine = 'all';
-    let activePlatform = null;
+    let activePlatform = 'all';
     // Newest first: leads on the most recent work, and new projects surface
     // without anyone reordering the array by hand.
     let activeSort = 'date-new';
@@ -559,7 +562,7 @@
         if (activeEngine !== 'all') {
             list = list.filter(p => p.engine === activeEngine);
         }
-        if (activePlatform) {
+        if (activePlatform !== 'all') {
             list = list.filter(p => p.platforms.includes(activePlatform));
         }
 
@@ -676,15 +679,12 @@
     document.getElementById('platformFilters').addEventListener('click', e => {
         const btn = e.target.closest('[data-platform]');
         if (!btn) return;
-        const val = btn.dataset.platform;
-        if (activePlatform === val) {
-            btn.classList.remove('active');
-            activePlatform = null;
-        } else {
-            document.querySelectorAll('[data-platform]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activePlatform = val;
-        }
+        // same behaviour as the engine group: one chip is always active, and
+        // "All" is how you clear the filter - never a second click on the
+        // selected chip
+        document.querySelectorAll('[data-platform]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePlatform = btn.dataset.platform;
         renderGallery();
     });
 
