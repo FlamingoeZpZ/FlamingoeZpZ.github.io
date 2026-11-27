@@ -314,6 +314,32 @@
     // ── PROJECT DATA ─────────────────────────────────────────────
     const PROJECTS = [
         {
+            id: 'islandview-site',
+            title: 'Islandview Harbour — Booking Site',
+            engine: 'other',
+            date: '2026-07-01',
+            year: '2026',
+            platforms: ['web'],
+            tools: ['JavaScript', 'Cloudflare Workers', 'PostgreSQL', 'CSS'],
+            cover: 'Assets/Videos/Other/IslandviewCover.webp',
+            video: 'Assets/Videos/Other/IslandviewHover.webm',
+            desc: `The public site for a working marina on Rice Lake — slip enquiries, boat and Sea-Doo rentals, launch passes, winter storage and seasonal services. It's one Cloudflare Worker serving server-rendered pages with no front-end framework: hand-written HTML, CSS and vanilla JS over a Postgres backend. I own the booking and checkout flows, the phone-first responsive layout, and keeping the whole thing quick on a weak lakeside connection. This is my day job — I'm the marina's IT specialist, and I build and run the site.`,
+            links: [{ label: '🌐 Visit the site', url: 'https://islandview.club/' }],
+        },
+        {
+            id: 'islandview-platform',
+            title: 'Islandview Harbour — Staff Platform',
+            engine: 'other',
+            date: '2026-04-01',
+            year: '2026',
+            platforms: ['web'],
+            tools: ['JavaScript', 'Cloudflare Workers', 'PostgreSQL', 'Auth'],
+            cover: 'Assets/Videos/Other/IslandviewAppCover.webp',
+            video: null,
+            desc: `The back-office half of the marina: a staff single-page app that runs the day to day — slip assignment, rentals, service scheduling, invoicing and reporting. Authorization is enforced server-side on every endpoint, multi-factor auth is mandatory for every staff account, and each state-changing action writes an audit record. Vanilla JS again, bundled into one Worker, with shared client libraries kept byte-identical with the public site behind a 40+ suite regression gate. The interesting engineering is in the permission model, and in getting decades of marina paperwork to sit coherently in one schema. No screenshots — it's an internal tool, so the cover is the architecture instead.`,
+            links: [],
+        },
+        {
             id: 'sheep-herder',
             title: 'Sheep Herder',
             engine: 'java',
@@ -399,7 +425,7 @@
             year: '2025',
             platforms: ['web'],
             tools: ['C#', 'Unity', 'Statistics', 'Drag & Drop'],
-            cover: 'Assets/Videos/MissingFootage.webp',
+            cover: 'Assets/Videos/Unity/DiceCover.webp',
             video: null,
             desc: `Dice Duel is a game created for RP4K in 2025, developed at the CEO's special request to teach the binomial distribution. It emphasizes good code practices, SOLID principles, and reusable components like a Drag and Drop system. Art by Nicholas Ye, Sound & Music by Sebastian Finkbeiner.`,
             links: [{ label: '▶ Play In Browser', url: 'https://itch.io/embed/3276171', itch: true }, { label: '🔗 itch.io', url: 'https://flamingoezpz.itch.io/dice-duel' }],
@@ -414,6 +440,9 @@
             tools: ['C#', 'Unity', 'DOTS', 'ECS'],
             cover: 'Assets/Videos/MissingFootage.webp',
             video: null,
+            // unreleased, no build and no footage anywhere — hidden rather than
+            // shown as a placeholder. Drop this line once there is real media.
+            hidden: true,
             desc: `Special Defishion was created in 2023 alongside a particularly bright RP4K student who requested we use DOTS. Made over 18 weeks, it was my first proper experience with the Data-Oriented Technology Stack. While the project isn't visually crazy, the FPS is absurd — and the optimization potential of DOTS keeps me excited for the next time I use it.`,
             links: [{ label: '🔍 View Code', url: 'https://github.com/NathanSandler/Fish-Game' }],
         },
@@ -451,7 +480,7 @@
             year: '2023',
             platforms: ['web'],
             tools: ['JavaScript', 'P5.js', 'CSS'],
-            cover: 'Assets/Videos/MissingFootage.webp',
+            cover: 'Assets/Videos/Other/PlanetCover.webp',
             video: null,
             desc: `Planet Pusher is a game I created for RP4K in 2023 using P5.js, though we ultimately didn't use it in the curriculum. It was my first real experience in JS and CSS. (I definitely committed a lot of coding crimes making this one 😄) Nothing super notable — just a cool JS project.`,
             links: [{ label: '▶ Play In Browser', url: 'https://editor.p5js.org/gabekotton/sketches/ApPF65XdI' }],
@@ -466,6 +495,9 @@
             tools: ['Arduino', 'C++', 'Electronics'],
             cover: 'Assets/Videos/MissingFootage.webp',
             video: null,
+            // physical hardware — a photo has to be taken by hand. Drop this
+            // line once there is one.
+            hidden: true,
             desc: `Created in Arduino C++ in 2025. Making these lights has always been something I've wanted to do... motion-activated lights that I can show off when I have guests over. To me, this is peak flex.`,
             links: [],
         },
@@ -477,8 +509,8 @@
             year: '2025',
             platforms: ['web'],
             tools: ['HTML', 'CSS', 'JavaScript', 'WebGL', 'GLSL'],
-            cover: 'Assets/Videos/MissingFootage.webp',
-            video: null,
+            cover: 'Assets/Videos/Other/SiteCover.webp',
+            video: 'Assets/Videos/Other/SiteHover.webm',
             desc: `Congrats! You made it to the end of the website! I created this in 2025 with pure HTML, CSS and JS, with a bit of help from Claude AI. My favourite part was the WebGL canvas — the best way to hook someone and show them who I am. I love art, I love math, I love games, and most importantly I am very strange!`,
             links: [{ label: '⬒ GitHub', url: 'https://github.com/FlamingoeZpZ/FlamingoeZpZ.github.io' }],
         },
@@ -532,7 +564,7 @@
     }
 
     function getFiltered() {
-        let list = PROJECTS.slice();
+        let list = PROJECTS.filter(p => !p.hidden);
 
         if (activeEngine !== 'all') {
             list = list.filter(p => p.engine === activeEngine);
