@@ -224,17 +224,6 @@
                     <img src="Assets/Images/Project/Platform/Mobile.webp" alt="">
                     <span class="chip-text">Mobile</span>
                 </button>
-                <button class="filter-chip" data-platform="steam">
-                    <img src="Assets/Images/Project/Platform/Steam.webp" alt="">
-                    <span class="chip-text">Steam</span>
-                </button>
-                <button class="filter-chip" data-platform="epic">
-                    <img src="Assets/Images/Project/Platform/Controller.webp" alt="">
-                    <span class="chip-text">Epic Games</span>
-                </button>
-                <button class="filter-chip" data-platform="unreleased">
-                    <span class="chip-text">🔒 Unreleased</span>
-                </button>
                 <button class="filter-chip" data-platform="quest">
                     <span class="chip-text">🥽 Meta Quest</span>
                 </button>
@@ -383,7 +372,7 @@
             engine: 'unity',
             date: '2025-10-01',
             year: '2025',
-            platforms: ['unreleased', 'quest'],
+            platforms: ['quest'],
             tools: ['C#', 'Unity', 'VR', 'Netcode'],
             cover: 'Assets/Videos/Unity/SubmergedCover.webp',
             video: null,
@@ -396,7 +385,7 @@
             engine: 'unity',
             date: '2025-04-01',
             year: '2025',
-            platforms: ['mobile', 'steam'],
+            platforms: ['mobile'],
             tools: ['C#', 'Unity', 'Netcode', 'Multiplayer'],
             cover: 'Assets/Videos/Unity/BallsCover.webp',
             video: 'Assets/Videos/Unity/BallsHover.webm',
@@ -435,7 +424,7 @@
             engine: 'unity',
             date: '2023-06-01',
             year: '2023',
-            platforms: ['unreleased'],
+            platforms: [],
             tools: ['C#', 'Unity', 'DOTS', 'ECS'],
             cover: 'Assets/Videos/MissingFootage.webp',
             video: null,
@@ -451,7 +440,7 @@
             engine: 'unreal',
             date: '2024-04-01',
             year: '2024',
-            platforms: ['unreleased'],
+            platforms: [],
             tools: ['C++', 'Unreal Engine 5', 'GAS', 'Multiplayer', 'VFX'],
             cover: 'Assets/Videos/Unreal/GlumphusCover.webp',
             video: 'Assets/Videos/Unreal/GlumphusHover.webm',
@@ -464,7 +453,7 @@
             engine: 'unreal',
             date: '2024-10-01',
             year: '2024',
-            platforms: ['unreleased'],
+            platforms: [],
             tools: ['C++', 'Unreal Engine 5', 'GAS', 'VFX'],
             cover: 'Assets/Videos/Unreal/BacterioCover.webp',
             video: 'Assets/Videos/Unreal/BacterioHover.webm',
@@ -490,7 +479,7 @@
             engine: 'other',
             date: '2025-01-01',
             year: '2025',
-            platforms: ['unreleased'],
+            platforms: [],
             tools: ['Arduino', 'C++', 'Electronics'],
             cover: 'Assets/Videos/MissingFootage.webp',
             video: null,
@@ -541,9 +530,9 @@
         <div class="gallery-title">${p.title}</div>
         <div class="gallery-meta">${p.year} · ${p.engine.toUpperCase()}</div>
       </div>
-      <div class="gallery-tags">
+      ${p.platforms.length ? `<div class="gallery-tags">
         ${p.platforms.map(pt => `<span class="tag-badge">${platformLabel(pt)}</span>`).join('')}
-      </div>
+      </div>` : ''}
     `;
 
         // hover: play video
@@ -560,7 +549,7 @@
     }
 
     function platformLabel(pt) {
-        const map = { web:'🌐 Web', mobile:'📱 Mobile', steam:'🎮 Steam', epic:'⚡ Epic', unreleased:'🔒 Unreleased', quest:'🥽 Quest' };
+        const map = { web:'🌐 Web', mobile:'📱 Mobile', quest:'🥽 Quest' };
         return map[pt] || pt;
     }
 
